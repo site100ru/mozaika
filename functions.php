@@ -1307,7 +1307,7 @@ function site100ru_phpmailer_smtp( $phpmailer ) {
     $phpmailer->SMTPSecure = 'ssl';
     $phpmailer->SMTPAuth   = true;
     $phpmailer->Username   = 's100ru@yandex.ru';
-    $phpmailer->Password   = 'qzcbnpujhwquugmz';
+    $phpmailer->Password   = 'lbizwecpstzptjcm';
     $phpmailer->From       = 's100ru@yandex.ru';
     $phpmailer->FromName   = 'Сайт mozaikatemplate.ru';
     $phpmailer->CharSet    = 'UTF-8';
