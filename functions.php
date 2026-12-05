@@ -1302,7 +1302,7 @@ function my_woocommerce_get_breadcrumb($breadcrumb) {
 /*** НАСТРОЙКИ ОТПРАВКИ ПОЧТЫ ***/
 function site100ru_phpmailer_smtp( $phpmailer ) {
     $phpmailer->isSMTP();
-    $phpmailer->Host       = 'smtp.mail.ru';
+    $phpmailer->Host       = 'smtp.yandex.ru';
     $phpmailer->Port       = 465;
     $phpmailer->SMTPSecure = 'ssl';
     $phpmailer->SMTPAuth   = true;
