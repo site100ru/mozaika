@@ -1,5 +1,7 @@
 <?php
 session_start();
+require_once explode( 'wp-content', __FILE__ )[0] . 'wp-load.php'; // Путь в корневую папку и к файлу wp-load.php
+$_POST = wp_unslash( $_POST ); // WordPress добавляет слэши к данным формы — убираем
 $win = "true";
 
 // Общие данные
@@ -40,15 +42,15 @@ $answer55_kitchen = isset($_POST['form-question-5-5-kitchen']) ? $_POST['form-qu
 $answer6_kitchen = isset($_POST['form-question-6-kitchen']) ? $_POST['form-question-6-kitchen'] : 'Не указано';
 
 // Заголовки письма
-$headers = "MIME-Version: 1.0\r\n";
+$headers = "";
 $from     = 'info@xn--62-6kca7ahoms.xn--p1ai';
-$fromName = 'Мозаика62.рф';
+$fromName = 'МозаикаТемплейт.ru';
 $headers .= "From: =?UTF-8?B?" . base64_encode($fromName) . "?= <$from>\r\n";
 $headers .= "Content-type: text/html; charset=utf-8\r\n";
 
 // Формируем тело письма
 $email_body = "
-    <h3>Новая заявка с Квиза (Кухня) с сайта мозаика62.рф</h3>
+    <h3>Новая заявка с Квиза (Кухня) с сайта МозаикаТемплейт.ru</h3>
     <p><strong>Имя:</strong> " . $name . "</p>
     <p><strong>Телефон:</strong> " . $phone . "</p>
     <p><strong>Способы связи:</strong> " . $contact_methods_str . "</p>
@@ -66,11 +68,9 @@ $email_body = "
 /* Проверяем что заполнено поле с телефоном */
 if ($_POST && $phone) {
     // Отправляем письмо
-    mail(
-        "mozaika62@bk.ru, vasilyev-r@mail.ru, vasilyev-r@yandex.ru",
-        // "sidorov-vv3@mail.ru, vasilyev-r@mail.ru, vasilyev-r@yandex.ru",
-        // "sidorov-vv3@mail.ru",
-        "Заявка с Квиза (Кухня) с сайта мозаика62.рф",
+    wp_mail(
+        "sidorov-vv3@mail.ru, vasilyev-r@mail.ru, vasilyev-r@yandex.ru",
+        "Заявка с Квиза (Кухня) с сайта МозаикаТемплейт.ru",
         $email_body,
         $headers
     );

@@ -1,5 +1,7 @@
 <?php
 session_start();
+require_once explode( 'wp-content', __FILE__ )[0] . 'wp-load.php'; // Путь в корневую папку и к файлу wp-load.php
+$_POST = wp_unslash( $_POST ); // WordPress добавляет слэши к данным формы — убираем
 
 // Определяем ветку квиза
 $branch = isset($_POST['form-branch']) ? $_POST['form-branch'] : '';
@@ -23,7 +25,7 @@ $contact_methods_str = !empty($contact_methods) ? implode(', ', $contact_methods
 
 // Формируем тело письма
 $email_body = "
-    <h3>Новая заявка с Квиза с сайта мозаика62.рф</h3>
+    <h3>Новая заявка с Квиза с сайта МозаикаТемплейт.ru</h3>
     <p><strong>Имя:</strong> " . $name . "</p>
     <p><strong>Телефон:</strong> " . $phone . "</p>
     <p><strong>Способы связи:</strong> " . $contact_methods_str . "</p>
@@ -113,11 +115,9 @@ elseif ($branch === 'other') {
 // Проверяем телефон
 if ($_POST && $phone) {
     
-    $to = "mozaika62@bk.ru, vasilyev-r@mail.ru, vasilyev-r@yandex.ru";
-    // $to = "sidorov-vv3@mail.ru, vasilyev-r@mail.ru, vasilyev-r@yandex.ru";
-    // $to = "sidorov-vv3@mail.ru";
+    $to = "sidorov-vv3@mail.ru, vasilyev-r@mail.ru, vasilyev-r@yandex.ru";
     
-    $subject = "Заявка с Квиза с сайта мозаика62.рф - " . $answer1;
+    $subject = "Заявка с Квиза с сайта МозаикаТемплейт.ru - " . $answer1;
     
     $has_file = false;
     $file_name = '';
@@ -138,47 +138,32 @@ if ($_POST && $phone) {
     if ($has_file) {
         $email_body .= "<p><strong>Прикреплен файл:</strong> " . htmlspecialchars($file_name) . "</p>";
     }
+
+    $email_body .= "<p><strong>Источник:</strong> " . htmlspecialchars($_POST['form-source'] ?? '') . " / " . htmlspecialchars($_POST['button-context'] ?? '') . "</p>";
     
     // ==========================================
     // ОТПРАВКА ПИСЬМА
     // ==========================================
     
     if ($has_file && file_exists($file_tmp)) {
-        $boundary = md5(time());
-        
         $from     = 'info@xn--62-6kca7ahoms.xn--p1ai';
-        $fromName = 'Мозаика62.рф';
-        $headers  = "MIME-Version: 1.0\r\n";
-        $headers .= "From: =?UTF-8?B?" . base64_encode($fromName) . "?= <$from>\r\n";
+        $fromName = 'МозаикаТемплейт.ru';
+        $headers  = "From: =?UTF-8?B?" . base64_encode($fromName) . "?= <$from>\r\n";
         $headers .= "Reply-To: $from\r\n";
-        $headers .= "Content-Type: multipart/mixed; boundary=\"{$boundary}\"\r\n";
-        
-        $message = "--{$boundary}\r\n";
-        $message .= "Content-Type: text/html; charset=utf-8\r\n";
-        $message .= "Content-Transfer-Encoding: 8bit\r\n\r\n";
-        $message .= $email_body . "\r\n\r\n";
-        
+        $headers .= "Content-type: text/html; charset=utf-8\r\n";
+
         // Прикрепляем файл
-        $file_content = chunk_split(base64_encode(file_get_contents($file_tmp)));
-        $message .= "--{$boundary}\r\n";
-        $message .= "Content-Type: {$file_type}; name=\"{$file_name}\"\r\n";
-        $message .= "Content-Transfer-Encoding: base64\r\n";
-        $message .= "Content-Disposition: attachment; filename=\"{$file_name}\"\r\n\r\n";
-        $message .= $file_content . "\r\n";
-        $message .= "--{$boundary}--";
-        
-        $mail_sent = mail($to, $subject, $message, $headers);
+        $mail_sent = wp_mail($to, $subject, $email_body, $headers, array($file_name => $file_tmp));
     } 
     // Обычное письмо без файла
     else {
         $from     = 'info@xn--62-6kca7ahoms.xn--p1ai';
-        $fromName = 'Мозаика62.рф';
-        $headers  = "MIME-Version: 1.0\r\n";
-        $headers .= "From: =?UTF-8?B?" . base64_encode($fromName) . "?= <$from>\r\n";
+        $fromName = 'МозаикаТемплейт.ru';
+        $headers  = "From: =?UTF-8?B?" . base64_encode($fromName) . "?= <$from>\r\n";
         $headers .= "Reply-To: $from\r\n";
         $headers .= "Content-type: text/html; charset=utf-8\r\n";
 
-        $mail_sent = mail($to, $subject, $email_body, $headers);
+        $mail_sent = wp_mail($to, $subject, $email_body, $headers);
     }
     
     $_SESSION['win'] = 1;

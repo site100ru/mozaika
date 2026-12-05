@@ -1294,6 +1294,22 @@ function my_woocommerce_get_breadcrumb($breadcrumb) {
 			// заменяем, если в "крошке" название 'Компьютеры Apple'
 			if ($breadcrumb[$key][0] == 'Наша продукция') $breadcrumb[$key][0] = 'Продукция';
 		}
-		
+
 	return $breadcrumb;
 }
+
+
+/*** НАСТРОЙКИ ОТПРАВКИ ПОЧТЫ ***/
+function site100ru_phpmailer_smtp( $phpmailer ) {
+    $phpmailer->isSMTP();
+    $phpmailer->Host       = 'smtp.mail.ru';
+    $phpmailer->Port       = 465;
+    $phpmailer->SMTPSecure = 'ssl';
+    $phpmailer->SMTPAuth   = true;
+    $phpmailer->Username   = 'site100ru@mail.ru';
+    $phpmailer->Password   = 'NfrF15ebf34FJPR2VHMj';
+    $phpmailer->From       = 'site100ru@mail.ru';
+    $phpmailer->FromName   = 'Сайт mozaikatemplate.ru';
+    $phpmailer->CharSet    = 'UTF-8';
+}
+add_action( 'phpmailer_init', 'site100ru_phpmailer_smtp' );
