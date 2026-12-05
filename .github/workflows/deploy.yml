@@ -22,8 +22,10 @@ jobs:
             #git clone https://github.com/site100ru/mozaika.git .
             
             #Клинируем репозиторий в папку
-            git pull
+            # git pull
             
             #Если кто то изменил файлы на сервере минуя GitHub, перезаписываем версию на сервере из GitHub
+            git fetch origin
+            git reset --hard origin/main
             #git reset --hard HEAD
             #git pull origin main
