@@ -14,13 +14,13 @@ $phone = isset($_POST['form-phone']) ? $_POST['form-phone'] : '';
 // Способы связи
 $contact_methods = array();
 if (isset($_POST['form-answer-final-1']) && $_POST['form-answer-final-1']) 
-    $contact_methods[] = $_POST['form-answer-final-1'];
+$contact_methods[] = $_POST['form-answer-final-1'];
 if (isset($_POST['form-answer-final-2']) && $_POST['form-answer-final-2']) 
-    $contact_methods[] = $_POST['form-answer-final-2'];
+$contact_methods[] = $_POST['form-answer-final-2'];
 if (isset($_POST['form-answer-final-3']) && $_POST['form-answer-final-3']) 
-    $contact_methods[] = $_POST['form-answer-final-3'];
+$contact_methods[] = $_POST['form-answer-final-3'];
 if (isset($_POST['form-answer-final-4']) && $_POST['form-answer-final-4']) 
-    $contact_methods[] = $_POST['form-answer-final-4'];
+$contact_methods[] = $_POST['form-answer-final-4'];
 $contact_methods_str = !empty($contact_methods) ? implode(', ', $contact_methods) : 'Не выбрано';
 
 // Формируем тело письма
@@ -35,26 +35,26 @@ $email_body = "
 
 // ВЕТКА КУХНЯ
 if ($branch === 'kitchen') {
-    $answer2_kitchen = isset($_POST['form-question-2-kitchen']) ? $_POST['form-question-2-kitchen'] : 'Не указано';
-    
-    $features = array();
-    if (isset($_POST['form-answer-3-kitchen-1']) && $_POST['form-answer-3-kitchen-1']) 
-        $features[] = $_POST['form-answer-3-kitchen-1'];
-    if (isset($_POST['form-answer-3-kitchen-2']) && $_POST['form-answer-3-kitchen-2']) 
-        $features[] = $_POST['form-answer-3-kitchen-2'];
-    if (isset($_POST['form-answer-3-kitchen-3']) && $_POST['form-answer-3-kitchen-3']) 
-        $features[] = $_POST['form-answer-3-kitchen-3'];
-    $features_str = !empty($features) ? implode(', ', $features) : 'Не выбрано';
-    
-    // Размер кухни
-    $kitchen_size = isset($_POST['form-kitchen-size']) ? $_POST['form-kitchen-size'] : 'Не указано';
-    
-    $answer5_kitchen = isset($_POST['form-question-5-kitchen']) ? $_POST['form-question-5-kitchen'] : 'Не указано';
-    $answer6_kitchen = isset($_POST['form-question-6-kitchen']) ? $_POST['form-question-6-kitchen'] : 'Не указано';
-    $answer65_kitchen = isset($_POST['form-question-6-5-kitchen']) ? $_POST['form-question-6-5-kitchen'] : 'Не указано';
-    $answer7_kitchen = isset($_POST['form-question-7-kitchen']) ? $_POST['form-question-7-kitchen'] : 'Не указано';
-    
-    $email_body .= "
+	$answer2_kitchen = isset($_POST['form-question-2-kitchen']) ? $_POST['form-question-2-kitchen'] : 'Не указано';
+	
+	$features = array();
+	if (isset($_POST['form-answer-3-kitchen-1']) && $_POST['form-answer-3-kitchen-1']) 
+	$features[] = $_POST['form-answer-3-kitchen-1'];
+	if (isset($_POST['form-answer-3-kitchen-2']) && $_POST['form-answer-3-kitchen-2']) 
+	$features[] = $_POST['form-answer-3-kitchen-2'];
+	if (isset($_POST['form-answer-3-kitchen-3']) && $_POST['form-answer-3-kitchen-3']) 
+	$features[] = $_POST['form-answer-3-kitchen-3'];
+	$features_str = !empty($features) ? implode(', ', $features) : 'Не выбрано';
+	
+	// Размер кухни
+	$kitchen_size = isset($_POST['form-kitchen-size']) ? $_POST['form-kitchen-size'] : 'Не указано';
+	
+	$answer5_kitchen = isset($_POST['form-question-5-kitchen']) ? $_POST['form-question-5-kitchen'] : 'Не указано';
+	$answer6_kitchen = isset($_POST['form-question-6-kitchen']) ? $_POST['form-question-6-kitchen'] : 'Не указано';
+	$answer65_kitchen = isset($_POST['form-question-6-5-kitchen']) ? $_POST['form-question-6-5-kitchen'] : 'Не указано';
+	$answer7_kitchen = isset($_POST['form-question-7-kitchen']) ? $_POST['form-question-7-kitchen'] : 'Не указано';
+	
+	$email_body .= "
         <h4>Параметры кухни:</h4>
         <p><strong>Планировка:</strong> " . $answer2_kitchen . "</p>
         <p><strong>Дополнительные особенности:</strong> " . $features_str . "</p>
@@ -68,30 +68,30 @@ if ($branch === 'kitchen') {
 
 // ВЕТКА ШКАФ
 elseif ($branch === 'wardrobe') {
-    $answer2_wardrobe = isset($_POST['form-question-2-wardrobe']) ? $_POST['form-question-2-wardrobe'] : 'Не указано';
-    $answer3_wardrobe = isset($_POST['form-question-3-wardrobe']) ? $_POST['form-question-3-wardrobe'] : 'Не указано';
-    $answer4_wardrobe = isset($_POST['form-question-4-wardrobe']) ? $_POST['form-question-4-wardrobe'] : 'Не указано';
-    
-    $widths = array();
-    for ($i = 1; $i <= 10; $i++) {
-        if (isset($_POST['form-answer-5-wardrobe-' . $i]) && $_POST['form-answer-5-wardrobe-' . $i]) {
-            $widths[] = $_POST['form-answer-5-wardrobe-' . $i];
-        }
-    }
-    $widths_str = !empty($widths) ? implode(', ', $widths) : 'Не указано';
-    
-    $doors = array();
-    for ($i = 1; $i <= 6; $i++) {
-        if (isset($_POST['form-answer-6-wardrobe-' . $i]) && $_POST['form-answer-6-wardrobe-' . $i]) {
-            $doors[] = $_POST['form-answer-6-wardrobe-' . $i];
-        }
-    }
-    $doors_str = !empty($doors) ? implode(', ', $doors) : 'Не указано';
-    
-    $answer65_wardrobe = isset($_POST['form-question-6-5-wardrobe']) ? $_POST['form-question-6-5-wardrobe'] : 'Не указано';
-    $answer7_wardrobe = isset($_POST['form-question-7-wardrobe']) ? $_POST['form-question-7-wardrobe'] : 'Не указано';
-    
-    $email_body .= "
+	$answer2_wardrobe = isset($_POST['form-question-2-wardrobe']) ? $_POST['form-question-2-wardrobe'] : 'Не указано';
+	$answer3_wardrobe = isset($_POST['form-question-3-wardrobe']) ? $_POST['form-question-3-wardrobe'] : 'Не указано';
+	$answer4_wardrobe = isset($_POST['form-question-4-wardrobe']) ? $_POST['form-question-4-wardrobe'] : 'Не указано';
+	
+	$widths = array();
+	for ($i = 1; $i <= 10; $i++) {
+		if (isset($_POST['form-answer-5-wardrobe-' . $i]) && $_POST['form-answer-5-wardrobe-' . $i]) {
+			$widths[] = $_POST['form-answer-5-wardrobe-' . $i];
+		}
+	}
+	$widths_str = !empty($widths) ? implode(', ', $widths) : 'Не указано';
+	
+	$doors = array();
+	for ($i = 1; $i <= 6; $i++) {
+		if (isset($_POST['form-answer-6-wardrobe-' . $i]) && $_POST['form-answer-6-wardrobe-' . $i]) {
+			$doors[] = $_POST['form-answer-6-wardrobe-' . $i];
+		}
+	}
+	$doors_str = !empty($doors) ? implode(', ', $doors) : 'Не указано';
+	
+	$answer65_wardrobe = isset($_POST['form-question-6-5-wardrobe']) ? $_POST['form-question-6-5-wardrobe'] : 'Не указано';
+	$answer7_wardrobe = isset($_POST['form-question-7-wardrobe']) ? $_POST['form-question-7-wardrobe'] : 'Не указано';
+	
+	$email_body .= "
         <h4>Параметры шкафа:</h4>
         <p><strong>Тип шкафа:</strong> " . $answer2_wardrobe . "</p>
         <p><strong>Тип дверей:</strong> " . $answer3_wardrobe . "</p>
@@ -105,8 +105,8 @@ elseif ($branch === 'wardrobe') {
 
 // ВЕТКА ДРУГОЕ
 elseif ($branch === 'other') {
-    $description = isset($_POST['form-question-2-other-description']) ? $_POST['form-question-2-other-description'] : 'Не указано';
-    $email_body .= "
+	$description = isset($_POST['form-question-2-other-description']) ? $_POST['form-question-2-other-description'] : 'Не указано';
+	$email_body .= "
         <h4>Описание изделия:</h4>
         <p>" . nl2br($description) . "</p>
     ";
@@ -114,64 +114,52 @@ elseif ($branch === 'other') {
 
 // Проверяем телефон
 if ($_POST && $phone) {
-    
-    $to = "sidorov-vv3@mail.ru, vasilyev-r@mail.ru, vasilyev-r@yandex.ru";
-    
-    $subject = "Заявка с Квиза с сайта МозаикаТемплейт.ru - " . $answer1;
-    
-    $has_file = false;
-    $file_name = '';
-    $file_tmp = '';
-    $file_type = '';
-    
-    if (isset($_FILES['file']) && isset($_FILES['file']['tmp_name'])) {
-        if (is_array($_FILES['file']['tmp_name'])) {
-            if (isset($_FILES['file']['error'][0]) && $_FILES['file']['error'][0] == UPLOAD_ERR_OK) {
-                $has_file = true;
-                $file_name = $_FILES['file']['name'][0];
-                $file_tmp = $_FILES['file']['tmp_name'][0];
-                $file_type = $_FILES['file']['type'][0];
-            }
-        } 
-    }
-    
-    if ($has_file) {
-        $email_body .= "<p><strong>Прикреплен файл:</strong> " . htmlspecialchars($file_name) . "</p>";
-    }
+	
+	$mailTo = []; // Заполнить, если почта отличается от указанной в настройках темы (Внешний вид → Настроить → Контакты), например: ["mail@example.ru", "mail2@example.ru"]
+	
+	$subject = "Заявка с Квиза с сайта МозаикаТемплейт.ru - " . $answer1;
+	
+	$has_file = false;
+	$file_name = '';
+	$file_tmp = '';
+	$file_type = '';
+	
+	if (isset($_FILES['file']) && isset($_FILES['file']['tmp_name'])) {
+		if (is_array($_FILES['file']['tmp_name'])) {
+			if (isset($_FILES['file']['error'][0]) && $_FILES['file']['error'][0] == UPLOAD_ERR_OK) {
+				$has_file = true;
+				$file_name = $_FILES['file']['name'][0];
+				$file_tmp = $_FILES['file']['tmp_name'][0];
+				$file_type = $_FILES['file']['type'][0];
+			}
+		} 
+	}
+	
+	if ($has_file) {
+		$email_body .= "<p><strong>Прикреплен файл:</strong> " . htmlspecialchars($file_name) . "</p>";
+	}
 
-    $email_body .= "<p><strong>Источник:</strong> " . htmlspecialchars($_POST['form-source'] ?? '') . " / " . htmlspecialchars($_POST['button-context'] ?? '') . "</p>";
-    
-    // ==========================================
-    // ОТПРАВКА ПИСЬМА
-    // ==========================================
-    
-    if ($has_file && file_exists($file_tmp)) {
-        $from     = 'info@xn--62-6kca7ahoms.xn--p1ai';
-        $fromName = 'МозаикаТемплейт.ru';
-        $headers  = "From: =?UTF-8?B?" . base64_encode($fromName) . "?= <$from>\r\n";
-        $headers .= "Reply-To: $from\r\n";
-        $headers .= "Content-type: text/html; charset=utf-8\r\n";
-
-        // Прикрепляем файл
-        $mail_sent = wp_mail($to, $subject, $email_body, $headers, array($file_name => $file_tmp));
-    } 
-    // Обычное письмо без файла
-    else {
-        $from     = 'info@xn--62-6kca7ahoms.xn--p1ai';
-        $fromName = 'МозаикаТемплейт.ru';
-        $headers  = "From: =?UTF-8?B?" . base64_encode($fromName) . "?= <$from>\r\n";
-        $headers .= "Reply-To: $from\r\n";
-        $headers .= "Content-type: text/html; charset=utf-8\r\n";
-
-        $mail_sent = wp_mail($to, $subject, $email_body, $headers);
-    }
-    
-    $_SESSION['win'] = 1;
-    $_SESSION['recaptcha'] = '<p class="text-light">Спасибо за обращение в салон кухонь «Мозаика». Мы ответим Вам в&#160;ближайшее время.</p>';
-    header("Location: " . $_SERVER['HTTP_REFERER']);
+	$email_body .= "<p><strong>Источник:</strong> " . htmlspecialchars($_POST['form-source'] ?? '') . " / " . htmlspecialchars($_POST['button-context'] ?? '') . "</p>";
+	
+	// ==========================================
+	// ОТПРАВКА ПИСЬМА
+	// ==========================================
+	
+	if ($has_file && file_exists($file_tmp)) {
+		// Прикрепляем файл
+		$mail_sent = mytheme_send_mail($subject, $email_body, [["path" => $file_tmp, "name" => $file_name]], $mailTo);
+	}
+	// Обычное письмо без файла
+	else {
+		$mail_sent = mytheme_send_mail($subject, $email_body, [], $mailTo);
+	}
+	
+	$_SESSION['win'] = 1;
+	$_SESSION['recaptcha'] = '<p class="text-light">Спасибо за обращение в салон кухонь «Мозаика». Мы ответим Вам в&#160;ближайшее время.</p>';
+	header("Location: " . $_SERVER['HTTP_REFERER']);
 } else {
-    $_SESSION['win'] = 1;
-    $_SESSION['recaptcha'] = '<p class="text-light"><strong>Извините!</strong><br>Ваши действия похожи на робота. Пожалуйста повторите попытку!</p>';
-    header("Location: " . $_SERVER['HTTP_REFERER']);
+	$_SESSION['win'] = 1;
+	$_SESSION['recaptcha'] = '<p class="text-light"><strong>Извините!</strong><br>Ваши действия похожи на робота. Пожалуйста повторите попытку!</p>';
+	header("Location: " . $_SERVER['HTTP_REFERER']);
 }
 ?>

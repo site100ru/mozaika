@@ -16,14 +16,16 @@ $message = "
 
 // Форма из блока акций передаёт название акции
 if ( !empty( $_POST['action_type'] ) ) {
-    $message .= "<br>Акция: <strong>" . $_POST['action_type'] . "</strong>";
+	$message .= "<br>Акция: <strong>" . $_POST['action_type'] . "</strong>";
 }
 
-wp_mail(
-	"sidorov-vv3@mail.ru, vasilyev-r@mail.ru, vasilyev-r@yandex.ru",
+$mailTo = []; // Заполнить, если почта отличается от указанной в настройках темы (Внешний вид → Настроить → Контакты), например: ["mail@example.ru", "mail2@example.ru"]
+
+mytheme_send_mail(
 	"Запрос на обратный звонок с сайта МозаикаТемплейт.ru",
 	$message,
-	"Content-type: text/html; charset=utf-8\r\n"
+	[],
+	$mailTo
 );
 
 $_SESSION['win'] = 1;

@@ -28,30 +28,23 @@ $answer3_wardrobe = isset($_POST['form-question-3-wardrobe']) ? $_POST['form-que
 // Ширина шкафа (множественный выбор)
 $widths = array();
 for ($i = 1; $i <= 10; $i++) {
-    if (isset($_POST['form-answer-4-wardrobe-' . $i]) && $_POST['form-answer-4-wardrobe-' . $i]) {
-        $widths[] = $_POST['form-answer-4-wardrobe-' . $i];
-    }
+	if (isset($_POST['form-answer-4-wardrobe-' . $i]) && $_POST['form-answer-4-wardrobe-' . $i]) {
+		$widths[] = $_POST['form-answer-4-wardrobe-' . $i];
+	}
 }
 $widths_str = !empty($widths) ? implode(', ', $widths) : 'Не указано';
 
 // Количество дверей (множественный выбор)
 $doors = array();
 for ($i = 1; $i <= 6; $i++) {
-    if (isset($_POST['form-answer-5-wardrobe-' . $i]) && $_POST['form-answer-5-wardrobe-' . $i]) {
-        $doors[] = $_POST['form-answer-5-wardrobe-' . $i];
-    }
+	if (isset($_POST['form-answer-5-wardrobe-' . $i]) && $_POST['form-answer-5-wardrobe-' . $i]) {
+		$doors[] = $_POST['form-answer-5-wardrobe-' . $i];
+	}
 }
 $doors_str = !empty($doors) ? implode(', ', $doors) : 'Не указано';
 
 $answer55_wardrobe = isset($_POST['form-question-5-5-wardrobe']) ? $_POST['form-question-5-5-wardrobe'] : 'Не указано';
 $answer6_wardrobe = isset($_POST['form-question-6-wardrobe']) ? $_POST['form-question-6-wardrobe'] : 'Не указано';
-
-// Заголовки письма
-$headers = "";
-$from     = 'info@xn--62-6kca7ahoms.xn--p1ai';
-$fromName = 'МозаикаТемплейт.ru';
-$headers .= "From: =?UTF-8?B?" . base64_encode($fromName) . "?= <$from>\r\n";
-$headers .= "Content-type: text/html; charset=utf-8\r\n";
 
 // Формируем тело письма
 $email_body = "
@@ -73,21 +66,23 @@ $email_body = "
 
 /* Проверяем что заполнено поле с телефоном */
 if ($_POST && $phone) {
-    // Отправляем письмо
-    wp_mail(
-        "sidorov-vv3@mail.ru, vasilyev-r@mail.ru, vasilyev-r@yandex.ru",
-        "Заявка с Квиза (Шкаф) с сайта МозаикаТемплейт.ru",
-        $email_body,
-        $headers
-    );
-    
-    $_SESSION['win'] = 1;
+	// Отправляем письмо
+	$mailTo = []; // Заполнить, если почта отличается от указанной в настройках темы (Внешний вид → Настроить → Контакты), например: ["mail@example.ru", "mail2@example.ru"]
+
+	mytheme_send_mail(
+		"Заявка с Квиза (Шкаф) с сайта МозаикаТемплейт.ru",
+		$email_body,
+		[],
+		$mailTo
+	);
+	
+	$_SESSION['win'] = 1;
 	$_SESSION['recaptcha'] = '<p class="text-light">Спасибо за обращение в салон кухонь «Мозаика». Мы ответим Вам в&#160;ближайшее время.</p>';
-    header("Location: " . $_SERVER['HTTP_REFERER']);
+	header("Location: " . $_SERVER['HTTP_REFERER']);
 } else {
-    // Если поле с телефоном НЕ заполнено
-    $_SESSION['win'] = 1;
-    $_SESSION['recaptcha'] = '<p class="text-light"><strong>Извините!</strong><br>Ваши действия похожи на робота. Пожалуйста повторите попытку!</p>';
-    header("Location: " . $_SERVER['HTTP_REFERER']);
+	// Если поле с телефоном НЕ заполнено
+	$_SESSION['win'] = 1;
+	$_SESSION['recaptcha'] = '<p class="text-light"><strong>Извините!</strong><br>Ваши действия похожи на робота. Пожалуйста повторите попытку!</p>';
+	header("Location: " . $_SERVER['HTTP_REFERER']);
 }
 ?>

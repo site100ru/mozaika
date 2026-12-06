@@ -14,11 +14,13 @@ $message = "
     просит перезвонить на номер <strong>$tel</strong>
 ";
 
-wp_mail(
-	"sidorov-vv3@mail.ru, vasilyev-r@mail.ru, vasilyev-r@yandex.ru",
+$mailTo = []; // Заполнить, если почта отличается от указанной в настройках темы (Внешний вид → Настроить → Контакты), например: ["mail@example.ru", "mail2@example.ru"]
+
+mytheme_send_mail(
 	"Запись на консультацию с сайта МозаикаТемплейт.ru",
 	$message,
-	"Content-type: text/html; charset=utf-8\r\n"
+	[],
+	$mailTo
 );
 
 $_SESSION['win'] = 1;

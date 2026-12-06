@@ -26,11 +26,11 @@ $answer1_kitchen = isset($_POST['form-question-1-kitchen']) ? $_POST['form-quest
 // Дополнительные особенности (множественный выбор)
 $features = array();
 if (isset($_POST['form-answer-2-kitchen-1']) && $_POST['form-answer-2-kitchen-1']) 
-    $features[] = $_POST['form-answer-2-kitchen-1'];
+$features[] = $_POST['form-answer-2-kitchen-1'];
 if (isset($_POST['form-answer-2-kitchen-2']) && $_POST['form-answer-2-kitchen-2']) 
-    $features[] = $_POST['form-answer-2-kitchen-2'];
+$features[] = $_POST['form-answer-2-kitchen-2'];
 if (isset($_POST['form-answer-2-kitchen-3']) && $_POST['form-answer-2-kitchen-3']) 
-    $features[] = $_POST['form-answer-2-kitchen-3'];
+$features[] = $_POST['form-answer-2-kitchen-3'];
 $features_str = !empty($features) ? implode(', ', $features) : 'Не выбрано';
 
 // Упрощенный размер кухни (НОВОЕ)
@@ -40,13 +40,6 @@ $answer4_kitchen = isset($_POST['form-question-4-kitchen']) ? $_POST['form-quest
 $answer5_kitchen = isset($_POST['form-question-5-kitchen']) ? $_POST['form-question-5-kitchen'] : 'Не указано';
 $answer55_kitchen = isset($_POST['form-question-5-5-kitchen']) ? $_POST['form-question-5-5-kitchen'] : 'Не указано';
 $answer6_kitchen = isset($_POST['form-question-6-kitchen']) ? $_POST['form-question-6-kitchen'] : 'Не указано';
-
-// Заголовки письма
-$headers = "";
-$from     = 'info@xn--62-6kca7ahoms.xn--p1ai';
-$fromName = 'МозаикаТемплейт.ru';
-$headers .= "From: =?UTF-8?B?" . base64_encode($fromName) . "?= <$from>\r\n";
-$headers .= "Content-type: text/html; charset=utf-8\r\n";
 
 // Формируем тело письма
 $email_body = "
@@ -67,21 +60,23 @@ $email_body = "
 
 /* Проверяем что заполнено поле с телефоном */
 if ($_POST && $phone) {
-    // Отправляем письмо
-    wp_mail(
-        "sidorov-vv3@mail.ru, vasilyev-r@mail.ru, vasilyev-r@yandex.ru",
-        "Заявка с Квиза (Кухня) с сайта МозаикаТемплейт.ru",
-        $email_body,
-        $headers
-    );
-    
-    $_SESSION['win'] = 1;
-    $_SESSION['recaptcha'] = '<p class="text-light">Спасибо за обращение в салон кухонь «Мозаика». Мы ответим Вам в&#160;ближайшее время.</p>';
-    header("Location: " . $_SERVER['HTTP_REFERER']);
+	// Отправляем письмо
+	$mailTo = []; // Заполнить, если почта отличается от указанной в настройках темы (Внешний вид → Настроить → Контакты), например: ["mail@example.ru", "mail2@example.ru"]
+
+	mytheme_send_mail(
+		"Заявка с Квиза (Кухня) с сайта МозаикаТемплейт.ru",
+		$email_body,
+		[],
+		$mailTo
+	);
+	
+	$_SESSION['win'] = 1;
+	$_SESSION['recaptcha'] = '<p class="text-light">Спасибо за обращение в салон кухонь «Мозаика». Мы ответим Вам в&#160;ближайшее время.</p>';
+	header("Location: " . $_SERVER['HTTP_REFERER']);
 } else {
-    // Если поле с телефоном НЕ заполнено
-    $_SESSION['win'] = 1;
-    $_SESSION['recaptcha'] = '<p class="text-light"><strong>Извините!</strong><br>Ваши действия похожи на робота. Пожалуйста повторите попытку!</p>';
-    header("Location: " . $_SERVER['HTTP_REFERER']);
+	// Если поле с телефоном НЕ заполнено
+	$_SESSION['win'] = 1;
+	$_SESSION['recaptcha'] = '<p class="text-light"><strong>Извините!</strong><br>Ваши действия похожи на робота. Пожалуйста повторите попытку!</p>';
+	header("Location: " . $_SERVER['HTTP_REFERER']);
 }
 ?>

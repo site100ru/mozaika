@@ -17,7 +17,7 @@ if ( !empty( $_FILES['file']['name'][0] ) ) {
 		$file_size = $_FILES['file']['size'][ $key ];
 
 		if ( ( $file_type == 'image/png' OR $file_type == 'image/jpeg' OR $file_type == 'application/pdf' OR $file_type == 'application/octet-stream' ) and ( $file_size < 5120000 ) ) {
-			$attachments[ $value ] = $_FILES['file']['tmp_name'][ $key ];
+			$attachments[] = [ "path" => $_FILES['file']['tmp_name'][ $key ], "name" => $value ];
 		} else {
 			$_SESSION['win'] = 1;
 			$_SESSION['recaptcha'] = '<p class="text-light">Вы пытаетесь загрузить неподходящий формат или размер одного или нескольких файлов. Файлы должны быть в формате .jpg, .jpeg, .png, .pdf или .heic и размером не более 5 МБ каждый. Пожалуйста повторите попытку.</p>';
@@ -37,12 +37,13 @@ if ( $attachments ) {
 	$message .= "<strong>В прикрепленных файлах находятся изображения изделия или схематично нарисованный рисунок!</strong><br><br>";
 }
 
-wp_mail(
-	"sidorov-vv3@mail.ru, vasilyev-r@mail.ru, vasilyev-r@yandex.ru",
+$mailTo = []; // Заполнить, если почта отличается от указанной в настройках темы (Внешний вид → Настроить → Контакты), например: ["mail@example.ru", "mail2@example.ru"]
+
+mytheme_send_mail(
 	"Заявка на расчет стоимости с сайта МозаикаТемплейт.ru",
 	$message,
-	"Content-type: text/html; charset=utf-8\r\n",
-	$attachments
+	$attachments,
+	$mailTo
 );
 
 $_SESSION['win'] = 1;
