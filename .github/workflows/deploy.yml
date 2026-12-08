@@ -2,7 +2,9 @@ name: Autodeploy mozaikatemplate.ru
 
 on:
   push:
-    branches: [main]
+    # branches: [main] # Deploy form main branch
+    branches:
+      - '**' # Deploy form all branch
 
 jobs:
   deploy:
@@ -25,7 +27,7 @@ jobs:
             # git pull
             
             #Если кто то изменил файлы на сервере минуя GitHub, перезаписываем версию на сервере из GitHub
-            git fetch origin
-            git reset --hard origin/main
+            #git fetch origin
+            #git reset --hard origin/main # git reset --hard origin/${{ github.ref_name }}
             #git reset --hard HEAD
-            #git pull origin main
+            #git pull origin main # ${{ github.ref_name }}
