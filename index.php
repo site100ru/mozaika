@@ -1,5 +1,5 @@
 <?php
-Test
+
 /**
  * Template Name: Главная
  * Template Post Type: page
