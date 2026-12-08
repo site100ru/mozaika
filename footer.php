@@ -115,6 +115,12 @@
 						<input type="text" name="tel" class="form-control telMask" placeholder="Ваш телефон*" required>
 					</div>
 				</div>
+				<div class="row mt-3">
+					<div class="col d-flex align-items-center gap-2">
+						<img class="captchaImg" alt="Пример" width="120" height="40">
+						<input type="text" name="captcha" class="form-control" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="Ответ на пример*" required>
+					</div>
+				</div>
 			</div>
 			<div class="modal-footer">
 				<input type="hidden" id="g-recaptcha-response-callback-consul" name="g-recaptcha-response">
@@ -149,6 +155,12 @@
 						<input type="text" name="tel" class="form-control telMask" placeholder="Ваш телефон*" required>
 					</div>
 				</div>
+				<div class="row mt-3">
+					<div class="col d-flex align-items-center gap-2">
+						<img class="captchaImg" alt="Пример" width="120" height="40">
+						<input type="text" name="captcha" class="form-control" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="Ответ на пример*" required>
+					</div>
+				</div>
 			</div>
 			<div class="modal-footer">
 				<input type="hidden" id="g-recaptcha-response-callback" name="g-recaptcha-response">
@@ -179,6 +191,12 @@
 					</div>
 					<div class="col-md-6">
 						<input type="text" name="phone" class="form-control telMask" placeholder="Ваш телефон*" inputmode="text" required>
+					</div>
+				</div>
+				<div class="row mt-3">
+					<div class="col d-flex align-items-center gap-2">
+						<img class="captchaImg" alt="Пример" width="120" height="40">
+						<input type="text" name="captcha" class="form-control" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="Ответ на пример*" required>
 					</div>
 				</div>
 			</div>
@@ -223,6 +241,10 @@
 					<div class="col-md-6 mb-3">
 						<input type="text" name="tel" class="form-control form-control-corporate-color-1 telMask" placeholder="Ваш телефон*" required>
 					</div>
+					<div class="col-12 mb-3 d-flex align-items-center gap-2">
+						<img class="captchaImg" alt="Пример" width="120" height="40">
+						<input type="text" name="captcha" class="form-control form-control-corporate-color-1" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="Ответ на пример*" required>
+					</div>
 					<div class="col-md-6">
 						<input type="hidden" id="g-recaptcha-response-calculatePriceWithDownload" name="g-recaptcha-response">
 						<button type="submit" class="btn btn-lg btn-corporate-color-1">Отправить</button>
@@ -256,6 +278,10 @@
 					</div>
 					<div class="col-md-6 mb-3">
 						<input type="text" name="tel" class="form-control form-control-corporate-color-1 telMask" placeholder="Ваш телефон*" required>
+					</div>
+					<div class="col-12 mb-3 d-flex align-items-center gap-2">
+						<img class="captchaImg" alt="Пример" width="120" height="40">
+						<input type="text" name="captcha" class="form-control form-control-corporate-color-1" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="Ответ на пример*" required>
 					</div>
 					<div class="col-md-6">
 						<input type="hidden" id="g-recaptcha-response-calculatePriceWithoutDownload" name="g-recaptcha-response">
@@ -402,13 +428,9 @@
 <script>initHeader();</script>
 
 
-<!-- Telephone number mask -->
-<script src="<?php echo get_template_directory_uri(); ?>/js/inputmask.min.js"></script>
-<script>
-	var telMask = document.getElementsByClassName("telMask");
-	var im = new Inputmask("+7(999)999-99-99");
-	im.mask(telMask);
-</script>
+<script src="<?php echo get_template_directory_uri(); ?>/captcha/inputmask.min.js"></script>
+<script src="<?php echo get_template_directory_uri(); ?>/captcha/tel-mask.js"></script>
+<script src="<?php echo get_template_directory_uri(); ?>/captcha/captcha.js"></script>
 
 
 <!-- Загрузка изображений с приоритетом

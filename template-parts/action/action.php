@@ -265,6 +265,12 @@ function get_column_classes($total, $index)
 					</div>
 				</div>
 				<input type="hidden" name="action_type" class="actionTypeInput" value="">
+				<div class="row mt-3">
+					<div class="col d-flex align-items-center gap-2">
+						<img class="captchaImg" alt="Пример" width="120" height="40">
+						<input type="text" name="captcha" class="form-control" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="Ответ на пример*" required>
+					</div>
+				</div>
 			</div>
 			<div class="modal-footer">
 				<input type="hidden" id="g-recaptcha-response-order-2" name="g-recaptcha-response">

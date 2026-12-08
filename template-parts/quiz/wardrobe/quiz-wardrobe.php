@@ -754,6 +754,14 @@
                                                 <input type="text" class="form-control" id="feedback-name" name="form-name" placeholder="Как Вас зовут" required="" />
                                             </div>
                                         </div>
+
+                                        <div class="col-12 col-md-6 col-xl-4 mt-4">
+                                        	<label class="mb-1">Ответ на пример <span class="form__required">*</span></label>
+                                        	<div class="d-flex align-items-center gap-2">
+                                        		<img class="captchaImg" alt="Пример" width="120" height="40">
+                                        		<input type="text" name="captcha" class="form-control" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="Ответ на пример*" required>
+                                        	</div>
+                                        </div>
                                     </div>
                                 </div>
                                 <!-- /.quiz-questions-container -->
