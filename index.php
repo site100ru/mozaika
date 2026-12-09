@@ -17,7 +17,7 @@ include 'header.php';
 	<div class="container">
 		<div class="row align-items-center home-section-height">
 			<div class="col-xl-10 col-xxl-9">
-				<h1 class="home-title mb-3">Корпусная мебель по индивидуальным размерам на заказ от производителя 2</h1>
+				<h1 class="home-title mb-3">Корпусная мебель по индивидуальным размерам на заказ от производителя</h1>
 				<p class="home-subtitle mb-4">Изготовим качественную корпусную мебель с учетом Ваших пожеланий и особенностей помещения по разумной цене! Рассчитаем стоимость за 15 минут.</p>
 				<!-- <a href="#" type="button" class="btn btn-lg btn-corporate-color-1" data-bs-toggle="modal" data-bs-target="#calculatePriceWithDownloadModal">Рассчитать стоимость</a> -->
 				<a href="#quiz" class="btn btn-lg btn-corporate-color-1">Рассчитать стоимость</a>
@@ -39,7 +39,7 @@ include 'header.php';
 		</div>
 		<div class="row text-start">
 			<div class="col-md-6 mb-5">
-				<a href="https://мозаика62.рф/кухни-на-заказ/">
+				<a href="https://mozaikatemplate.ru/kuhni-na-zakaz/">
 					<div class="approximation project-container-2 services">
 						<img src="<?php echo get_template_directory_uri(); ?>/img/kitchen.webp" class="img-fluid" alt="">
 						<div class="card-wrapper project-container-2-footer">
@@ -53,7 +53,7 @@ include 'header.php';
 				</a>
 			</div>
 			<div class="col-md-6 mb-5">
-				<a href="https://мозаика62.рф/шкафы-на-заказ/">
+				<a href="https://mozaikatemplate.ru/shkafy-na-zakaz/">
 					<div class="services approximation project-container-2">
 						<img src="<?php echo get_template_directory_uri(); ?>/img/wardrobe.webp" class="img-fluid" alt="" decoding="async" />
 						<div class="card-wrapper project-container-2-footer">
