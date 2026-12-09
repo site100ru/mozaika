@@ -73,6 +73,24 @@ add_filter('pre_set_site_transient_update_themes', function($transient) {
     
     return $transient;
 }, 10, 1);
+
+// Принудительно перепаковываем тему, чтобы она попадала в нужную папку
+add_filter('upgrader_source_selection', function($source, $remote_source, $upgrader, $hook_extra) {
+    // Проверяем, что обновляется именно тема Mozaika
+    if (isset($hook_extra['theme']) && $hook_extra['theme'] === 'mozaika') {
+        $correct_name = 'mozaika';
+        $new_source = trailingslashit($remote_source) . $correct_name;
+        
+        // Если папка называется не так, как нам нужно
+        if (basename($source) !== $correct_name) {
+            // Принудительно переименовываем
+            if (rename($source, $new_source)) {
+                return trailingslashit($new_source);
+            }
+        }
+    }
+    return $source;
+}, 10, 4);
 // END ДЕЛАЕМ АВТОМАТИЧЕСКОЕ ОБНОВЛЕНИЕ РОДИТЕЛЬСКОЙ ТЕМЫ ИЗ GITHUB RELEASE
 
 
