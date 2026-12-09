@@ -20,14 +20,17 @@ jobs:
             #Переключаемся в нужную папку
             cd ~/mozaikatemplate.ru/public_html/wp-content/themes/mozaika
             
-            #Клинируем репозиторий в папку (только для первой выгрузки!!!)
-            #git clone https://github.com/site100ru/mozaika.git .
+            # Скачиваем информацию о всех ветках из GitHub
+            git fetch origin
             
-            #Клинируем репозиторий в папку
-            git pull
+            # Принудительно переключаемся на нужную ветку (ту, в которую был пуш)
+            git checkout -B ${{ github.ref_name }} origin/${{ github.ref_name }}
             
-            #Если кто то изменил файлы на сервере минуя GitHub, перезаписываем версию на сервере из GitHub
-            #git fetch origin
-            #git reset --hard origin/main # git reset --hard origin/${{ github.ref_name }}
-            #git reset --hard HEAD
-            #git pull origin main # ${{ github.ref_name }}
+            # Если кто-то изменил файлы на сервере минуя GitHub, жестко перезаписываем их
+            git reset --hard origin/${{ github.ref_name }}
+            
+            # Удаляем ссылки на ветки, которых больше нет на GitHub
+            git remote prune origin
+            
+            # Находим все локальные ветки на сервере, кроме текущей, и удаляем их
+            git branch | grep -v "\*" | xargs -r git branch -D
