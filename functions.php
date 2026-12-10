@@ -25,54 +25,78 @@ add_action('load-update-core.php', function() {
     wp_clean_themes_cache(true);
 });
 
+
 add_filter('pre_set_site_transient_update_themes', function($transient) {
+
     if (empty($transient) || !is_object($transient)) {
         return $transient;
     }
-    
-    // Данные о текущей теме
-    $theme_stylesheet = get_template();
-    $theme_data       = wp_get_theme($theme_stylesheet);
-    $current_version  = $theme_data->get('Version');
-    
-    // Данные о репозитории GitHub
+
+    // Название папки темы
+    $theme_stylesheet = 'mozaika';
+
+    // Получаем данные темы независимо от её активности
+    $theme_data = wp_get_theme($theme_stylesheet);
+
+    // Проверяем, установлена ли тема
+    if (!$theme_data->exists()) {
+        return $transient;
+    }
+
+    // Текущая версия темы
+    $current_version = $theme_data->get('Version');
+
+    // Данные GitHub
     $github_username = 'site100ru';
     $github_repo     = 'mozaika';
-    $github_api_url  = "https://api.github.com/repos/{$github_username}/{$github_repo}/releases/latest";
-    
+
+    $github_api_url = "https://api.github.com/repos/{$github_username}/{$github_repo}/releases/latest";
+
     // Запрос к GitHub API
     $response = wp_remote_get($github_api_url, array(
-        'headers' => array('User-Agent' => 'WordPress'),
+        'headers' => array(
+            'User-Agent' => 'WordPress'
+        ),
         'timeout' => 10,
     ));
-    
-    // Проверка ответа
+
     if (is_wp_error($response) || 200 !== wp_remote_retrieve_response_code($response)) {
         return $transient;
     }
-    
+
     $release_data = json_decode(wp_remote_retrieve_body($response), true);
-    
-    // Проверка наличия данных
-    if (empty($release_data['tag_name']) || empty($release_data['assets'][0]['browser_download_url'])) {
+
+    // Проверяем данные релиза
+    if (
+        empty($release_data['tag_name']) ||
+        empty($release_data['assets'][0]['browser_download_url'])
+    ) {
         return $transient;
     }
-    
+
     $latest_version = ltrim($release_data['tag_name'], 'v');
     $download_url   = $release_data['assets'][0]['browser_download_url'];
-    
-    // Сравнение версий
+
+    // Сравниваем версии
     if (version_compare($latest_version, $current_version, '>')) {
+
         $transient->response[$theme_stylesheet] = array(
             'theme'       => $theme_stylesheet,
             'new_version' => $latest_version,
             'url'         => "https://github.com/{$github_username}/{$github_repo}",
             'package'     => $download_url,
         );
+
+    } else {
+
+        unset($transient->response[$theme_stylesheet]);
+
     }
-    
+
     return $transient;
+
 }, 10, 1);
+
 
 // Принудительно перепаковываем тему, чтобы она попадала в нужную папку
 add_filter('upgrader_source_selection', function($source, $remote_source, $upgrader, $hook_extra) {
